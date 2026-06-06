@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom Slim Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 9999px;
+  border: 1px solid #000000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) #000000;
+}
+
+@layer utilities {
+  .text-outline {
+    -webkit-text-stroke: 1px white;
+    color: transparent;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.animate-twinkle {
+  animation: twinkle 3s infinite ease-in-out;
+}
+/* In app/globals.css */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.robot-3d {
+    position: absolute !important;
+    /* Isay 20+ rakhein agar text ke UPAR dikhana hai, 5 rakhein agar text ke PICHAY dikhana hai */
+    z-index: 20; 
+    pointer-events: none; 
+    
+    /* --- MOBILE VIEW --- */
+    width: 320px !important;
+    height: 320px !important;
+    top: 30% !important;   /* Isay kam karne se robot aur upar jayega */
+    left: 65% !important;  /* Isay barhane se robot mazeed Right side jayega */
+    transform: translate(-50%, -50%);
+}
+
+/* --- DESKTOP VIEW (Screen width 768px se zyada) --- */
+@media (min-width: 768px) {
+    .robot-3d {
+        width: 650px !important;
+        height: 650px !important;
+        
+        /* 1. Desktop par Mazeed TOP karne ke liye (Aap 15% ya 20% try karein) */
+        top: 20% !important; 
+
+        /* 2. Desktop par Mazeed RIGHT side karne ke liye */
+        left: 84% !important; 
+        
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* --- LARGE SCREENS (Ultra wide ya bari screens ke liye) --- */
+@media (min-width: 1440px) {
+    .robot-3d {
+        top: 15% !important;
+        left: 99% !important;
+    }
+}
